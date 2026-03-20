@@ -1,0 +1,43 @@
+---
+alwaysApply: true
+description: Node.js, NestJS, and TypeScript Backend standards directly extracted from Cursor Directory.
+globs: src/api/**/*.ts, src/controllers/**/*.ts, src/services/**/*.ts
+---
+
+# Backend & TypeScript Standards
+
+## Basic Principles (기본 원칙)
+- Use English for all code and documentation. (모든 코드와 문서는 영어로 작성)
+- Always declare the type of each variable and function (parameters and return value).
+- STRICTLY AVOID using `any`. Create necessary types.
+- Prefer immutability. Use `readonly` for data that doesn't change and `as const` for literals.
+- One export per file. Don't leave blank lines within a function.
+
+## Nomenclature (명명 규칙)
+- Classes: `PascalCase`
+- Variables, functions, and methods: `camelCase`
+- Files and directory names: `kebab-case`
+- Constants and Environment variables: `UPPERCASE`
+- Function Naming: Start each function with a verb.
+  - If it returns a boolean: use `isX`, `hasX`, `canX` (e.g., `isValid`, `hasError`).
+  - If it performs an action: use `executeX`, `saveX`, `fetchX`.
+
+## Code Structure & Logic (코드 구조 및 로직)
+- Avoid nesting blocks by using early checks and early returns (빠른 반환을 통한 중첩 방지).
+- Reduce function parameters using RO-RO pattern (Receive Object, Return Object). Pass an object for multiple parameters and return an object.
+- Use arrow functions for simple logic (< 3 instructions). Use named functions for complex logic.
+- Use higher-order functions (`map`, `filter`, `reduce`) to avoid function nesting.
+
+## Classes & Architecture (클래스 및 아키텍처)
+- Follow SOLID principles.
+- Prefer composition over inheritance (상속보다는 조합을 우선).
+- Write small classes with a single purpose:
+  - Less than 200 instructions.
+  - Less than 10 public methods.
+  - Less than 10 properties.
+- Avoid data validations in functions; use classes/DTOs with internal validation.
+
+## API & Error Handling (API 및 에러 처리)
+- Implement input validation for API endpoints and fail fast on unexpected values.
+- Use appropriate HTTP status codes and format JSON responses correctly.
+- Use exceptions to handle errors you don't expect. If you catch an exception, it should be to fix an expected problem or add context. Otherwise, pass it to a global exception handler.

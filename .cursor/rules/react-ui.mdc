@@ -1,0 +1,22 @@
+---
+alwaysApply: true
+
+description: React component rendering, state management, and hooks rules.
+globs: src/**/*.tsx, src/hooks/**/*.ts
+---
+
+# React UI Standards
+
+## Component Responsibilities
+- Keep React components strictly "presentational" whenever possible. They should focus on returning JSX.
+- Move complex stateful logic, side effects, and data transformations to custom hooks.
+
+## Performance Optimization
+- Use stable handlers (`useCallback`) and derived values (`useMemo`) strategically where it prevents unnecessary re-renders and improves clarity.
+
+## State Handling
+- You must handle and render explicit UI states for all asynchronous operations:
+  1. `Empty` state
+  2. `Loading` state
+  3. `Error` state
+- Never assume data is instantly available.

@@ -1,30 +1,27 @@
-import React from "react";
-import { Task } from "../../domain/entities/Task";
-import { TaskItem } from "./TaskItem";
+import type { Task } from '../../domain/entities/Task'
+import { TaskItem } from './TaskItem'
 
 interface TaskListProps {
-  tasks: Task[];
-  onToggle: (task: Task) => void;
-  onDelete: (id: string) => void;
+  tasks: Task[]
+  onToggle: (taskId: string) => Promise<void>
+  onRemove: (taskId: string) => Promise<void>
 }
 
-export const TaskList: React.FC<TaskListProps> = ({ tasks, onToggle, onDelete }) => {
+export const TaskList = ({ tasks, onToggle, onRemove }: TaskListProps) => {
   if (tasks.length === 0) {
-    return <p className="empty-message">No tasks yet. Add one above!</p>;
+    return <p className="empty">아직 등록된 할 일이 없습니다.</p>
   }
 
   return (
-    <ul className="task-list">
-      {tasks
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .map((task) => (
-          <TaskItem
-            key={task.id}
-            task={task}
-            onToggle={onToggle}
-            onDelete={onDelete}
-          />
-        ))}
+    <ul className="taskList">
+      {tasks.map((task) => (
+        <TaskItem
+          key={task.id}
+          task={task}
+          onToggle={onToggle}
+          onRemove={onRemove}
+        />
+      ))}
     </ul>
-  );
-};
+  )
+}

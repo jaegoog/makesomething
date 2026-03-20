@@ -1,44 +1,69 @@
-import { useState, useEffect, useMemo } from "react";
-import { Task } from "../../domain/entities/Task";
-import { TaskUseCases } from "../../application/use-cases/TaskUseCases";
-import { LocalStorageTaskRepository } from "../../infrastructure/repositories/LocalStorageTaskRepository";
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { Task } from '../../domain/entities/Task'
+import { LocalStorageTaskRepository } from '../../infrastructure/repositories/LocalStorageTaskRepository'
+import { TaskUseCases } from '../../application/use-cases/TaskUseCases'
 
 export const useTasks = () => {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [error, setError] = useState<string | null>(null)
 
-  // Use cases are instantiated with a specific repository implementation.
-  const taskUseCases = useMemo(() => {
-    const repository = new LocalStorageTaskRepository();
-    return new TaskUseCases(repository);
-  }, []);
-
-  const fetchTasks = async () => {
-    setLoading(true);
-    const result = await taskUseCases.getAllTasks();
-    setTasks(result);
-    setLoading(false);
-  };
+  const useCases = useMemo(() => {
+    const repository = new LocalStorageTaskRepository()
+    return new TaskUseCases(repository)
+  }, [])
 
   useEffect(() => {
-    fetchTasks();
-  }, [taskUseCases]);
+    useCases
+      .getTasks()
+      .then(setTasks)
+      .catch(() => setError('할 일을 불러오는데 실패했습니다.'))
+  }, [useCases])
 
-  const addTask = async (title: string) => {
-    if (!title.trim()) return;
-    const newTask = await taskUseCases.addTask(title);
-    setTasks((prev) => [...prev, newTask]);
-  };
+  const addTask = useCallback(
+    async (title: string) => {
+      try {
+        const nextTasks = await useCases.addTask(title)
+        setTasks(nextTasks)
+        setError(null)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : '할 일 추가에 실패했습니다.')
+      }
+    },
+    [useCases],
+  )
 
-  const toggleTask = async (task: Task) => {
-    const updated = await taskUseCases.toggleTask(task);
-    setTasks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
-  };
+  const toggleTask = useCallback(
+    async (taskId: string) => {
+      const nextTasks = await useCases.toggleTask(taskId)
+      setTasks(nextTasks)
+    },
+    [useCases],
+  )
 
-  const deleteTask = async (id: string) => {
-    await taskUseCases.deleteTask(id);
-    setTasks((prev) => prev.filter((t) => t.id !== id));
-  };
+  const removeTask = useCallback(
+    async (taskId: string) => {
+      const nextTasks = await useCases.removeTask(taskId)
+      setTasks(nextTasks)
+    },
+    [useCases],
+  )
 
-  return { tasks, loading, addTask, toggleTask, deleteTask };
-};
+  const clearCompleted = useCallback(async () => {
+    const nextTasks = await useCases.clearCompleted()
+    setTasks(nextTasks)
+  }, [useCases])
+
+  const activeCount = tasks.filter((task) => !task.completed).length
+  const completedCount = tasks.length - activeCount
+
+  return {
+    tasks,
+    activeCount,
+    completedCount,
+    error,
+    addTask,
+    toggleTask,
+    removeTask,
+    clearCompleted,
+  }
+}
