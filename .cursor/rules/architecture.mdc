@@ -1,3 +1,19 @@
 ---
+description: Enforces Clean Architecture boundaries and dependency rules.
+globs: src/**/*.{ts,tsx}
 alwaysApply: true
 ---
+
+# Core Architecture Standards
+
+## Dependency Direction
+- Keep dependency direction strictly: `ui -> application -> domain`.
+- Only the `infrastructure` layer may implement domain interfaces. Never bypass this flow.
+
+## API & Environment Isolation
+- Do NOT place browser-specific APIs (`localStorage`, `fetch`, `window`, `document`) in the `domain` or `application` layers. 
+- These layers must remain pure TypeScript for portability and testability.
+
+## Business Logic Placement
+- Put all core business rules and logic in `use-cases`[cite: 3].
+- React components must never contain raw business rules or direct database queries[cite: 3].

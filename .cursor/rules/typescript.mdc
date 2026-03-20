@@ -1,3 +1,16 @@
 ---
+description: Strict TypeScript typing and data validation rules.
+globs: src/**/*.{ts,tsx}
 alwaysApply: true
 ---
+
+# TypeScript & Validation Standards
+
+## Type Safety
+- Use `import type` for type-only imports to optimize bundling.
+- STRICTLY AVOID using `any`; prefer exact types and explicit return types for all exported functions.
+- Do not rely on implicit inference for public API boundaries.
+
+## Data Validation
+- Validate user input in `use-cases` BEFORE persistence or infrastructure calls[cite: 5].
+- Use a "fail-fast" approach: throw descriptive errors as soon as validation fails[cite: 8, 31].
