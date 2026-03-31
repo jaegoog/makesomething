@@ -1,0 +1,26 @@
+# MFI (Money Flow Index) 전략
+# 자금흐름지수가 과매도 영역에 들어가면 매수, 과매수 영역이면 매도
+# RSI와 유사하지만 거래량까지 반영하여 더 정교한 판단 가능
+#
+# 조정 방법:
+#   - period:     MFI 계산 기간 (기본 14일)
+#   - oversold:   과매도 기준선 (기본 20, 낮출수록 보수적)
+#   - overbought: 과매수 기준선 (기본 80, 높일수록 보수적)
+
+name: "MFI Reversal"
+
+buy_conditions:
+  logic: AND
+  conditions:
+    - indicator: MFI
+      params: { period: 14 }
+      operator: "<"
+      value: 20
+
+sell_conditions:
+  logic: AND
+  conditions:
+    - indicator: MFI
+      params: { period: 14 }
+      operator: ">"
+      value: 80

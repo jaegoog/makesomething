@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --border: #1e1e2e;
+  --text: #e2e2e8;
+  --muted: #72728a;
+  --accent: #6366f1;
+  --pass: #22c55e;
+  --fail: #ef4444;
+  --warn: #f59e0b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.result-markdown h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-markdown ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.result-markdown li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+
+.result-markdown strong {
+  color: #c4c4d4;
+}
+
+.result-markdown p {
+  margin-bottom: 0.6rem;
+  line-height: 1.7;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(99, 102, 241, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
+}
+
+.analyzing-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.katex {
+  color: #a5b4fc;
+  font-size: 1em;
+}
+
+.katex-display {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.katex-display > .katex {
+  font-size: 1.05em;
+}

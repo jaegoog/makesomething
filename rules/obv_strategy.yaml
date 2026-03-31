@@ -1,0 +1,24 @@
+# OBV (On-Balance Volume) 추세 전략
+# OBV가 자신의 이동평균 위로 올라가면 매수 추세, 아래로 내려가면 매도
+#
+# 조정 방법:
+#   - signal_period: OBV 신호선(이동평균) 기간 (기본 20일)
+#     짧을수록 민감하고, 길수록 안정적인 추세 포착
+
+name: "OBV Trend"
+
+buy_conditions:
+  logic: AND
+  conditions:
+    - indicator: OBV
+      params: { signal_period: 20 }
+      operator: ">"
+      value: 0
+
+sell_conditions:
+  logic: AND
+  conditions:
+    - indicator: OBV
+      params: { signal_period: 20 }
+      operator: "<"
+      value: 0

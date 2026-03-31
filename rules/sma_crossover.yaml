@@ -1,0 +1,35 @@
+# SMA 골든크로스 / 데드크로스 전략
+# 단기 SMA가 장기 SMA를 상향 돌파하면 매수, 하향 돌파하면 매도
+#
+# 조정 방법:
+#   - short_window: 단기 이동평균 기간 (기본 50일)
+#   - long_window:  장기 이동평균 기간 (기본 200일)
+#   - 기간이 짧을수록 신호가 빈번, 길수록 신호가 안정적
+
+name: "SMA Golden Cross"
+
+buy_conditions:
+  logic: AND
+  conditions:
+    - indicator: SMA
+      params: { period: 50 }
+      operator: ">"
+      # SMA 50이 현재 가격보다 아래 → 가격이 단기 평균 위
+      value: 0
+    - indicator: SMA
+      params: { period: 200 }
+      operator: "<"
+      # SMA 200이 SMA 50보다 아래 → 골든크로스 근사치
+      value: 0
+
+sell_conditions:
+  logic: AND
+  conditions:
+    - indicator: SMA
+      params: { period: 50 }
+      operator: "<"
+      value: 0
+    - indicator: SMA
+      params: { period: 200 }
+      operator: ">"
+      value: 0

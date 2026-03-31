@@ -1,0 +1,30 @@
+---
+description: Core standards for clean-architecture React TypeScript project
+alwaysApply: true
+---
+
+# Core Project Standards
+
+## Architecture(소프트웨어 구조) 
+- Keep dependency direction: `ui -> application -> domain`, and only `infrastructure` may implement domain interfaces.
+- Do not place browser APIs (`localStorage`, `fetch`, `window`) in `domain` or `application`.
+- Put business rules in use-cases, not in React components.
+
+## TypeScript(타입 시스템)
+- Use `import type` for type-only imports.
+- Avoid `any`; prefer exact types and explicit return types for exported functions.
+- Validate user input in use-cases before persistence.
+
+## React UI(화면 구현)
+- Keep components presentational when possible; move stateful logic to hooks.
+- Use stable handlers (`useCallback`) and derived values (`useMemo`) where it improves clarity.
+- Handle empty/loading/error states explicitly.
+
+## Example(올바른 예시)
+```ts
+// ✅ Good: validation in use-case layer
+export async function addTask(title: string) {
+  if (!title.trim()) throw new Error("Task title is required");
+  // persistence call...
+}
+```

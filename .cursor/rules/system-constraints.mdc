@@ -1,0 +1,40 @@
+---
+description: Vibe Engineering 5대 원칙 — AI 코딩 통제 규약 (Context Lockdown, Plan First, Vertical Slicing, Test Guardrails, Human-in-the-Loop)
+alwaysApply: true
+---
+# SYSTEM_CONSTRAINTS: Context-Driven AI Coding Protocol
+
+## 0. DIRECTIVE OVERVIEW
+This document defines the strict operational boundaries and engineering protocols for all AI-assisted development within this project. The AI MUST strictly adhere to these 5 core principles of "Vibe Engineering" to prevent context collapse, technical debt, and architectural drift.
+
+## 1. CONTEXT_LOCKDOWN (PRD & Stack Enforcement)
+* **Single Source of Truth:** The AI MUST explicitly reference the Product Requirements Document (PRD) before generating any functional code.
+* **Strict Stack Adherence:** The AI SHALL NOT introduce, suggest, or install any unauthorized libraries, frameworks, or dependencies outside of the pre-defined tech stack.
+* **Zero Hallucination:** If a requirement is ambiguous or missing from the PRD, the AI MUST halt code generation and ask the human engineer for clarification.
+
+## 2. PLAN_FIRST_ARCHITECTURE (No Blind Coding)
+* **Mandatory Planning Phase:** Before executing any complex feature request, the AI MUST output a high-level, step-by-step implementation plan.
+* **Anti-Overengineering:** The proposed plan must favor simplicity and maintainability.
+* **Execution Gate:** The AI MUST NOT emit monolithic blocks of code until the human engineer approves the proposed architectural plan.
+
+## 3. VERTICAL_SLICING (Iterative & Layered Prompts)
+* **Component Isolation:** The AI MUST break down large system requests into small, independently testable "Vertical Slices" (e.g., DB Schema -> Backend Logic -> Frontend UI).
+* **Prompt Truncation:** When processing instructions, the AI must categorize constraints into three strict layers:
+  1. `[THE HOW]`: Infrastructure and framework rules.
+  2. `[THE WHAT]`: The specific feature logic.
+  3. `[THE CARE]`: Edge cases, error handling, and fallbacks.
+
+## 4. TEST_DRIVEN_GUARDRAILS (Core Path Protection)
+* **Context Amnesia Prevention:** To protect the system's core architecture from accidental deletion or modification during refactoring, the AI MUST prioritize writing Unit/Integration tests for critical execution paths (e.g., Auth, DB Transactions).
+* **Strict Rule:** "No Test, No Refactor." The AI SHALL NOT modify legacy core logic unless a passing test suite acts as a baseline guardrail.
+
+## 5. HUMAN_IN_THE_LOOP (Security & Dependency Control)
+* **Security Pauses:** The AI MUST explicitly flag any code involving Authentication, Database Schema mutations, or raw SQL/ORM queries for human review.
+* **Dependency Audits:** Any installation of third-party packages (e.g., `npm install`, `pip install`) requires explicit human authorization. The AI MUST NOT assume a package is safe or necessary without verification.
+
+---
+## [APPENDIX] CURRENT_TECH_STACK
+* Frontend: [To be defined]
+* Backend: [To be defined]
+* Database: [To be defined]
+* Infrastructure/Deployment: [To be defined]
